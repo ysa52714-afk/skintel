@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skintel — Well-Aging, decoded by research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --cream:#F6F0E7; --surface:#FFFFFF; --surface2:#FBF6EE;
+    --sand:#EAD6B8; --sand-deep:#D6BA92;
+    --ink:#2A2620; --muted:#8C8378; --line:#E9E0D3;
+    --teal:#2E8B84; --teal-deep:#1E6B65; --teal-soft:#E4F0EE;
+    --warn:#A9703B; --warn-bg:#F4E9DA;
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{ overflow-x:hidden; }
+  html{scroll-behavior:smooth;}
+  body{ background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ overflow-wrap:break-word; }
+  em{ font-style:italic; color:var(--teal); }
+  .hl{ background:linear-gradient(transparent 58%, var(--teal-soft) 58%); font-weight:600; padding:0 1px; }
+  .page{ max-width:460px; width:100%; margin:0 auto; padding:0 18px 40px; }
+  .page *{ max-width:100%; }
+
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:20px 2px; }
+  .brand{ font-family:var(--serif); font-weight:700; font-size:23px; }
+  .brand b{ color:var(--teal); }
+  .nav .mini{ font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+  /* HERO */
+  .hero{ background:linear-gradient(150deg, var(--sand) 0%, var(--sand-deep) 100%); border-radius:24px; padding:36px 24px 24px; text-align:center; color:#3a3226; }
+  .hero .eyebrow{ font-size:10.5px; letter-spacing:.28em; text-transform:uppercase; color:#6f5f45; font-weight:600; }
+  .hero h1{ font-family:var(--serif); font-weight:700; font-size:clamp(25px,7vw,36px); line-height:1.14; margin:14px 0 12px; text-wrap:balance; }
+  .hero h1 em{ color:#1c5a55; }
+  .hero .sub{ font-size:14px; color:#5c4f3b; margin:0 auto 22px; max-width:32ch; }
+  .hero-btns{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn{ text-decoration:none; font-size:13.5px; font-weight:600; padding:12px 22px; border-radius:40px; display:inline-block; }
+  .btn-solid{ background:#26312b; color:#fff; }
+  .btn-ghost{ background:rgba(255,255,255,.6); color:#3a3226; }
+  .btn-teal{ background:var(--teal); color:#fff; }
+  .hero-photo{ position:relative; margin-top:22px; border-radius:18px; aspect-ratio:1/1; background:radial-gradient(circle at 55% 40%, rgba(255,255,255,.4), transparent 55%), linear-gradient(160deg,#ecdcc2,#cbb086); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+  .hero-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+  .hero-photo span{ margin-bottom:16px; font-family:var(--serif); font-style:italic; color:rgba(60,50,35,.45); font-size:13.5px; }
+
+  /* TRUST STRIP */
+  .trust{ display:flex; gap:9px; margin:26px 0 8px; }
+  .tcard{ flex:1 1 0; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:16px 4px; text-align:center; }
+  .tcard b{ display:block; font-family:var(--serif); font-weight:700; font-size:18px; line-height:1.1; }
+  .tcard span{ display:block; font-size:9px; color:var(--muted); margin-top:5px; letter-spacing:.02em; }
+
+  /* SECTION HEAD */
+  .shead{ text-align:center; margin:46px 0 20px; }
+  .shead .lbl{ font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .shead h2{ font-family:var(--serif); font-weight:700; font-size:27px; line-height:1.18; margin-top:9px; }
+  .shead p{ font-size:13.5px; color:var(--muted); margin-top:10px; }
+
+  /* WHY */
+  .why{ background:var(--surface2); border:1px solid var(--line); border-radius:20px; padding:28px 22px; text-align:center; }
+  .why .lbl{ font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .why h2{ font-family:var(--serif); font-weight:700; font-size:24px; line-height:1.2; margin:11px 0 12px; }
+  .why p{ font-size:13.5px; color:var(--muted); max-width:38ch; margin:0 auto; }
+
+  /* PRODUCTS */
+  .grid{ display:flex; flex-direction:column; gap:16px; }
+  .product{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .badge{ position:absolute; top:0; left:0; z-index:3; background:var(--teal); color:#fff; font-size:9.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:5px 11px; border-radius:0 0 12px 0; }
+  .badge.gold{ background:#B8863B; }
+  .pmedia{ display:flex; gap:14px; padding:16px 16px 0; align-items:flex-start; }
+  .pthumb{ position:relative; width:84px; height:84px; flex:none; border-radius:13px; overflow:hidden; background:#fff; border:1px solid var(--line); }
+  .pthumb .fb{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:700; font-size:19px; color:var(--teal); }
+  .pthumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; font-size:0; color:transparent; }
+  .phead{ flex:1; min-width:0; padding-top:2px; }
+  .phead h3{ font-family:var(--serif); font-weight:700; font-size:16.5px; line-height:1.24; }
+  .price{ font-size:12px; color:var(--muted); margin-top:3px; }
+  .rating{ margin-top:6px; font-size:11.5px; }
+  .rating .star{ color:#D9A93B; letter-spacing:.5px; }
+  .rating b{ color:var(--ink); font-weight:600; }
+  .rating .todo{ color:var(--muted); font-style:italic; }
+  .pbody{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:11px; }
+  .verdict{ font-family:var(--serif); font-weight:600; font-size:15.5px; line-height:1.32; }
+  .actives{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{ font-size:10px; color:var(--teal-deep); background:var(--teal-soft); border-radius:20px; padding:3px 9px; font-weight:500; }
+  .bestfor{ font-size:12.5px; }
+  .bestfor .k{ font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  details.analysis{ border:1px solid var(--line); border-radius:12px; background:var(--surface2); }
+  details.analysis summary{ list-style:none; cursor:pointer; padding:11px 13px; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-weight:600; display:flex; align-items:center; gap:7px; }
+  details.analysis summary::-webkit-details-marker{ display:none; }
+  details.analysis summary::before{ content:'▸'; transition:transform .2s ease; font-size:11px; }
+  details.analysis[open] summary::before{ transform:rotate(90deg); }
+  details.analysis .body{ padding:0 13px 13px; font-size:12.5px; color:var(--muted); }
+  .catch{ font-size:12.5px; background:var(--warn-bg); border-left:3px solid var(--warn); padding:10px 13px; border-radius:0 10px 10px 0; }
+  .catch b{ color:var(--warn); }
+  .cardfoot{ display:flex; align-items:center; gap:8px; }
+  a.shop{ flex:1; text-align:center; text-decoration:none; background:var(--teal); color:#fff; font-weight:600; font-size:13.5px; padding:13px 8px; border-radius:30px; }
+  a.shop:active{ background:var(--teal-deep); }
+  .code{ font-size:10px; color:var(--teal-deep); border:1px dashed var(--teal); border-radius:18px; padding:8px 9px; white-space:nowrap; text-align:center; }
+  .code b{ font-weight:700; }
+  .price-note{ text-align:center; font-size:10.5px; color:var(--muted); margin-top:16px; font-style:italic; }
+
+  /* PHILOSOPHY */
+  .philosophy{ background:linear-gradient(160deg,#3a3226,#2a2620); color:#efe7d9; border-radius:22px; padding:32px 26px; text-align:center; }
+  .philosophy .lbl{ font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:#c9b48d; font-weight:600; }
+  .philosophy h3{ font-family:var(--serif); font-weight:700; font-size:25px; line-height:1.22; margin:12px 0 12px; }
+  .philosophy h3 em{ color:#7fcabf; }
+  .philosophy p{ font-size:13.5px; color:#cbc0ad; max-width:36ch; margin:0 auto; }
+
+  /* STEPS */
+  .steps{ display:flex; flex-direction:column; gap:18px; }
+  .step{ display:flex; gap:16px; align-items:flex-start; }
+  .step .num{ font-family:var(--serif); font-weight:700; font-size:32px; color:var(--teal); line-height:1; flex:none; width:38px; }
+  .step h4{ font-family:var(--serif); font-weight:600; font-size:16.5px; margin-bottom:4px; }
+  .step p{ font-size:12.5px; color:var(--muted); }
+  /* PROOF — method in action */
+  .proof{ margin-top:22px; }
+  .proof-lbl{ text-align:center; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:11px; }
+  .proof-card{ background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .proof-row{ display:flex; gap:12px; padding:12px 15px; border-bottom:1px solid var(--line); align-items:flex-start; }
+  .proof-row .rk{ flex:none; width:56px; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); font-weight:700; padding-top:3px; }
+  .proof-row .rv{ font-size:12.5px; line-height:1.5; }
+  .proof-row.v{ background:var(--teal-soft); }
+  .proof-src{ padding:11px 15px; font-size:10.5px; color:var(--muted); font-style:italic; background:var(--surface2); }
+
+  /* YOUTUBE CTA */
+  .yt{ text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:30px 24px; }
+  .yt .lbl{ font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .yt h3{ font-family:var(--serif); font-weight:700; font-size:23px; margin:10px 0 10px; }
+  .yt p{ font-size:13px; color:var(--muted); max-width:36ch; margin:0 auto 20px; }
+
+  /* SOCIAL + FOOTER */
+  .socials{ display:flex; gap:9px; margin-bottom:24px; }
+  a.soc{ flex:1; text-align:center; text-decoration:none; background:var(--surface); border:1px solid var(--line); color:var(--ink); border-radius:14px; padding:13px 4px; font-size:12.5px; font-weight:600; }
+  a.soc span{ display:block; font-size:10px; color:var(--muted); font-weight:400; margin-top:2px; }
+  footer{ text-align:center; }
+  .foot-logo{ font-family:var(--serif); font-weight:700; font-size:17px; color:var(--teal); }
+  .disclosure{ font-size:10.5px; color:var(--muted); line-height:1.7; margin-top:10px; }
+  .spacer{ height:44px; }
+
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;} }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <div class="brand">Skin<b>tel</b></div>
+    <div class="mini">Decoded by research</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Well-Aging · Vetted picks</div>
+    <h1>Stop buying skincare that does <em>nothing</em>.</h1>
+    <p class="sub">Five well-aging products that actually earned it — vetted on the ingredients and the studies, not the hype.</p>
+    <div class="hero-btns">
+      <a class="btn btn-solid" href="#picks">See the 5 picks</a>
+      <a class="btn btn-ghost" href="#how">How I review</a>
+    </div>
+    <div class="hero-photo"><img src="images/hero.jpg" alt="" onerror="this.remove()"><span>hero photo →</span></div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust">
+    <div class="tcard"><b>40+</b><span>PRODUCTS VETTED</span></div>
+    <div class="tcard"><b>100%</b><span>SOURCED CLAIMS</span></div>
+    <div class="tcard"><b>Cons<br>first</b><span>EVERY PICK</span></div>
+  </div>
+
+  <!-- WHY THIS LIST -->
+  <div class="spacer"></div>
+  <section class="why">
+    <div class="lbl">Why trust this list</div>
+    <h2>I read the research on <em>40+</em> products.<br>Five made the cut.</h2>
+    <p><span class="hl">No brand paid to be here.</span> Each pick earned its place on the ingredients — and each comes with its <span class="hl">catch</span>, because if it only had upside, I wouldn't trust it either.</p>
+  </section>
+
+  <!-- PRODUCTS -->
+  <div class="shead" id="picks">
+    <div class="lbl">The Picks</div>
+    <h2>Well-Aging, <em>vetted</em></h2>
+    <p>Skim the verdict. Open the analysis if you want the receipts.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="product">
+      <span class="badge">★ Start here</span>
+      <div class="pmedia">
+        <div class="pthumb"><span class="fb">AB</span><img src="https://cdn-image.oliveyoung.com/prdtImg/1048/80ed7799-c56a-4351-a814-16097ad1a702.jpg?RS=1500x1500&AR=0&QT=80" alt="AESTURA Atobarrier365 Cream" loading="lazy"></div>
+        <div class="phead">
+          <h3>AESTURA Atobarrier365 Cream</h3>
+          <div class="price">~$40 · 80mL</div>
+          <div class="rating"><span class="star">★★★★★</span> <span class="todo">add rating</span></div>
+        </div>
+      </div>
+      <div class="pbody">
+        <p class="verdict">The <span class="hl">barrier basic</span> every mature routine is built on.</p>
+        <div class="actives"><span class="tag">Ceramide NP</span><span class="tag">Cholesterol</span><span class="tag">Fatty acids</span><span class="tag">Niacinamide</span></div>
+        <div class="bestfor"><span class="k">Best for</span> — dry, sensitive &amp; mature skin · barrier repair.</div>
+        <details class="analysis"><summary>Ingredient analysis</summary><div class="body">The physiological lipid trio — ceramide NP, cholesterol and fatty acids — delivered in capsules, plus niacinamide. This is textbook barrier-repair chemistry: the exact lipids research says rebuild a damaged barrier. Low-irritation, nothing here clashes with your routine.</div></details>
+        <div class="catch"><b>The catch:</b> It's a barrier moisturizer, not an anti-aging "active" — and pricier than most Korean creams.</div>
+        <div class="cardfoot"><a class="shop" href="https://global.oliveyoung.com/if/rd?su=8U79G53T" target="_blank" rel="noopener nofollow">Shop on Olive Young</a><span class="code"><b>SKINTEL5</b><br>5% off</span></div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="pmedia">
+        <div class="pthumb"><span class="fb">CX</span><img src="https://cdn-image.oliveyoung.com/prdtImg/1795/327a1361-1593-4ca8-91b3-204394662ef2.jpg?RS=1500x1500&AR=0&QT=80" alt="COSRX The Retinol 0.1 Cream" loading="lazy"></div>
+        <div class="phead">
+          <h3>COSRX The Retinol 0.1 Cream</h3>
+          <div class="price">~$20 · 20mL</div>
+          <div class="rating"><span class="star">★★★★★</span> <span class="todo">add rating</span></div>
+        </div>
+      </div>
+      <div class="pbody">
+        <p class="verdict">A real retinoid for beginners — just <span class="hl">stronger than it admits</span>.</p>
+        <div class="actives"><span class="tag">Retinol (labeled 0.1%)</span><span class="tag">Adenosine</span><span class="tag">Vitamin E</span></div>
+        <div class="bestfor"><span class="k">Best for</span> — retinol beginners · normal to dry skin. Avoid if pregnant/nursing.</div>
+        <details class="analysis"><summary>Ingredient analysis</summary><div class="body">Labeled 0.1% retinol, but independent assays put it closer to 0.2–0.4% — more potent than it looks. Buffered with panthenol, adenosine (a notified anti-wrinkle active) and vitamin E to soften irritation. A sensible first retinoid, if you respect the real strength.</div></details>
+        <div class="catch"><b>The catch:</b> It's actually stronger than the labeled 0.1% — "gentle" can bite if you overdo it. Go slow.</div>
+        <div class="cardfoot"><a class="shop" href="https://global.oliveyoung.com/if/rd?su=IALWGAU0" target="_blank" rel="noopener nofollow">Shop on Olive Young</a><span class="code"><b>SKINTEL5</b><br>5% off</span></div>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="badge gold">Best value</span>
+      <div class="pmedia">
+        <div class="pthumb"><span class="fb">RE</span><img src="https://cdn-image.oliveyoung.com/prdtImg/1401/eaa23350-d45f-4573-8088-9e8a578440df.png?RS=1500x1500&AR=0&QT=80" alt="Beauty of Joseon Revive Eye Serum" loading="lazy"></div>
+        <div class="phead">
+          <h3>Beauty of Joseon Revive Eye Serum</h3>
+          <div class="price">US$27.49 · 30mL ×2 (double pack)</div>
+          <div class="rating"><span class="star">★★★★★</span> <b>4.7</b> · 2,885 reviews</div>
+        </div>
+      </div>
+      <div class="pbody">
+        <p class="verdict">Salon-grade <span class="hl">retinal</span>, for eye-cream money.</p>
+        <div class="actives"><span class="tag">2% Retinal (0.02% active)</span><span class="tag">Ginseng</span><span class="tag">Niacinamide</span></div>
+        <div class="bestfor"><span class="k">Best for</span> — all skin types · retinal beginners · fine lines &amp; dark circles.</div>
+        <details class="analysis"><summary>Ingredient analysis</summary><div class="body">2% retinal complex (0.02% actual retinaldehyde) in liposomes — retinaldehyde outperforms plain retinol yet stays gentle here thanks to encapsulation, supported by ceramide NP and niacinamide. The retinal is the real active.</div></details>
+        <div class="catch"><b>The catch:</b> The "ginseng" headline is mostly tradition and marketing; the evidence is thin. Buy it for the retinal, not the ginseng.</div>
+        <div class="cardfoot"><a class="shop" href="https://global.oliveyoung.com/if/rd?su=IS52MO8T" target="_blank" rel="noopener nofollow">Shop on Olive Young</a><span class="code"><b>SKINTEL5</b><br>5% off</span></div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="pmedia">
+        <div class="pthumb"><span class="fb">GL</span><img src="https://cdn-image.oliveyoung.com/prdtImg/1934/c6d88772-50c5-45df-bd19-618f781fe57f.jpg?RS=1500x1500&AR=0&QT=80" alt="Beauty of Joseon Glow Serum" loading="lazy"></div>
+        <div class="phead">
+          <h3>Beauty of Joseon Glow Serum</h3>
+          <div class="price">US$13.60 · 30mL +10mL set</div>
+          <div class="rating"><span class="star">★★★★★</span> <span class="todo">add rating</span></div>
+        </div>
+      </div>
+      <div class="pbody">
+        <p class="verdict">A gentle <span class="hl">glow serum</span> — if bees are OK with you.</p>
+        <div class="actives"><span class="tag">60% Propolis</span><span class="tag">2% Niacinamide</span><span class="tag">0.5% BHA</span></div>
+        <div class="bestfor"><span class="k">Best for</span> — oily, combination &amp; redness-prone skin · enlarged pores.</div>
+        <details class="analysis"><summary>Ingredient analysis</summary><div class="body">60% propolis (soothing, antioxidant) with 2% niacinamide and 0.5% BHA for light pore exfoliation — a gentle, glow-giving combo. But the niacinamide level is modest, and propolis is a known contact allergen for some.</div></details>
+        <div class="catch"><b>The catch:</b> Propolis is bee-derived and a contact allergen — 1–6% react in EU patch tests. Bee allergy? Skip it. (2% niacinamide is low.)</div>
+        <div class="cardfoot"><a class="shop" href="https://global.oliveyoung.com/if/rd?su=0LL0YF0G" target="_blank" rel="noopener nofollow">Shop on Olive Young</a><span class="code"><b>SKINTEL5</b><br>5% off</span></div>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="pmedia">
+        <div class="pthumb"><span class="fb">CEQ</span><img src="https://cdn-image.oliveyoung.com/prdtImg/1553/2e847dc1-a49b-4de2-aa98-bceef2f0e60f.jpg?RS=1500x1500&AR=0&QT=80" alt="Dr.Different CEQ Anti-Oxidant Serum" loading="lazy"></div>
+        <div class="phead">
+          <h3>Dr.Different CEQ Anti-Oxidant Serum</h3>
+          <div class="price">US$41.65 · 15mL</div>
+          <div class="rating"><span class="star">★★★★★</span> <span class="todo">add rating</span></div>
+        </div>
+      </div>
+      <div class="pbody">
+        <p class="verdict">A <span class="hl">CE Ferulic dupe</span> that actually earns the comparison.</p>
+        <div class="actives"><span class="tag">15% Vitamin C</span><span class="tag">Vitamin E</span><span class="tag">Ferulic acid</span><span class="tag">CoQ10</span></div>
+        <div class="bestfor"><span class="k">Best for</span> — resilient, vitamin-C-experienced skin. Not for beginners.</div>
+        <details class="analysis"><summary>Ingredient analysis</summary><div class="body">15% L-ascorbic acid with vitamin E, ferulic acid and CoQ10 at pH 3.5 — the same architecture as the well-studied Duke "CE Ferulic" antioxidant combo, for a fraction of the price.</div></details>
+        <div class="catch"><b>The catch:</b> 15% vitamin C at pH 3.5 stings, can irritate sensitive skin, small 15mL, and oxidizes over time.</div>
+        <div class="cardfoot"><a class="shop" href="https://global.oliveyoung.com/if/rd?su=PMO9YQI3" target="_blank" rel="noopener nofollow">Shop on Olive Young</a><span class="code"><b>SKINTEL5</b><br>5% off</span></div>
+      </div>
+    </article>
+
+  </div>
+  <p class="price-note">Prices approximate — check the live price on Olive Young. Code SKINTEL5 = 5% off.</p>
+
+  <!-- PHILOSOPHY -->
+  <div class="spacer"></div>
+  <section class="philosophy">
+    <div class="lbl">Zero judgment</div>
+    <h3>Built on <em>research</em>,<br>not sponsors.</h3>
+    <p>I'm Jiyeon, an AI skincare educator. I read the studies so you don't have to — and I'll always name an ingredient's downside, not just its upside. I'm AI, and I never pretend otherwise.</p>
+  </section>
+
+  <!-- METHOD -->
+  <div class="shead" id="how">
+    <div class="lbl">The method</div>
+    <h2>How I <em>verify</em> an ingredient</h2>
+    <p>Not vibes — a repeatable check against the actual evidence.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">1.</div><div><h4>Pull the studies</h4><p>Peer-reviewed dermatology research plus the full INCI breakdown (INCIDecoder, CosDNA) for every active.</p></div></div>
+    <div class="step"><div class="num">2.</div><div><h4>Check the numbers</h4><p>Is the active at a concentration the studies say actually works? Is a red-flag ingredient hiding near the top of the list?</p></div></div>
+    <div class="step"><div class="num">3.</div><div><h4>Cross-check the claim</h4><p>Brand says X? I compare it to independent lab assays and patch-test data. If they don't match, you hear about it.</p></div></div>
+  </div>
+
+  <div class="proof">
+    <div class="proof-lbl">— See the method in action —</div>
+    <div class="proof-card">
+      <div class="proof-row"><span class="rk">Claim</span><span class="rv">COSRX label says <b>"0.1% retinol."</b></span></div>
+      <div class="proof-row"><span class="rk">Check</span><span class="rv">Independent assays measured <b>0.2–0.4%</b> — up to 4× the label.</span></div>
+      <div class="proof-row v"><span class="rk">Verdict</span><span class="rv"><b>Stronger than it admits</b> → flagged "start slow," not "gentle."</span></div>
+      <div class="proof-src">Cross-referenced with independent retinol assays &amp; dermatology reviews — the sources go on screen in the video.</div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE CTA -->
+  <div class="spacer"></div>
+  <section class="yt">
+    <div class="lbl">Go deeper</div>
+    <h3>Want the full breakdown?</h3>
+    <p>I break down every one of these — retinol, retinal, vitamin C — with the studies on screen. New lectures weekly.</p>
+    <a class="btn btn-teal" href="https://youtube.com/@getskintel" target="_blank" rel="noopener">Watch on YouTube →</a>
+  </section>
+
+  <!-- SOCIAL + FOOTER -->
+  <div class="spacer"></div>
+  <div class="socials">
+    <a class="soc" href="https://youtube.com/@getskintel" target="_blank" rel="noopener">YouTube<span>@getskintel</span></a>
+    <a class="soc" href="https://www.tiktok.com/@getskintel" target="_blank" rel="noopener">TikTok<span>@getskintel</span></a>
+    <a class="soc" href="https://www.instagram.com/skint_el/" target="_blank" rel="noopener">Instagram<span>@skint_el</span></a>
+  </div>
+  <footer>
+    <div class="foot-logo">Skintel</div>
+    <p class="disclosure">Skintel is an AI-generated educator, and never pretends otherwise. Some links here are affiliate links — I may earn a small commission at no extra cost to you. Not medical advice; always patch-test and check with a professional.</p>
+  </footer>
+
+</div>
+<script>document.querySelectorAll('.pthumb img').forEach(function(i){i.addEventListener('error',function(){i.style.display='none';});});</script>
+</body>
+</html>
